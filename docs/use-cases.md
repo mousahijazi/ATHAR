@@ -14,7 +14,7 @@ The owner pastes a short code sample and asks how it works, what a function expe
 
 The owner supplies an error message and relevant code, then asks for likely causes and safe ways to investigate.
 
-**Successful outcome:** ATHAR explains plausible causes, distinguishes evidence from guesses, and suggests a small next diagnostic step. ATHAR does not run commands or claim that a proposed fix was tested unless the operation was specifically enabled and approved through the Stage 2 permission and tool layer.
+**Successful outcome:** ATHAR explains plausible causes, distinguishes evidence from guesses, and suggests a small next diagnostic step. ATHAR does not execute commands or claim that a proposed fix was tested. Execution requires explicit, attributable owner approval before the operation.
 
 ## 3. Plan a software change
 
@@ -40,6 +40,8 @@ The owner pastes notes, documentation excerpts, or project requirements and asks
 - Replies are advisory; the owner reviews and applies any recommendation.
 - Stage 2 may enable only explicitly defined, bounded tools. It does not provide arbitrary workspace, shell, network, or application access.
 - Model-generated suggestions are separate from application permission checks and tool execution.
-- Consequential writes, deletes, command execution, external transmission, and other high-impact operations require owner approval where provided by policy.
+- Consequential writes, deletes, command execution, external transmission, and physical actuation require explicit owner approval before execution.
+- Reading may be permitted only through explicitly allowlisted tools and defined access boundaries; no unrestricted filesystem or network access is allowed.
+- The application permission layer must enforce approval and deny the operation if approval is absent or invalid.
 - The model can be wrong. For consequential technical decisions, ATHAR should state uncertainty and point out what needs independent verification.
 - Persistent memory is not part of Stage 1 or Stage 2. Conversation context is bounded and session-only in Stage 2.

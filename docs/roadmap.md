@@ -26,7 +26,7 @@ Security, privacy, validation, and testing are cross-cutting responsibilities in
 
 **Deliverables:** CLI, application core independent of interface code, provider boundary, mock provider, Ollama integration, bounded session context, configuration, test suite, a limited allowlisted tool foundation, permission enforcement, and controlled performance evaluation.
 
-**Exit criteria:** Mock conversation and tool tests pass without network access; a live local smoke test uses exactly `qwen3:4b`; provider failures are reported without success-shaped responses; context has a tested limit; no messages or memory persist after process exit; allowed and disallowed operations are proven; model output cannot grant itself permission; consequential operations enforce approval where in scope; controlled latency and resource observations are documented.
+**Exit criteria:** Mock conversation and tool tests pass without network access; a live local smoke test uses exactly `qwen3:4b`; provider failures are reported without success-shaped responses; context has a tested limit; no messages or memory persist after process exit; allowed and disallowed operations are proven; model output cannot grant itself permission; writes, deletes, command or script execution, external transmission, and physical actuation require explicit owner approval before execution; denied operations remain denied when requested by the model; controlled latency and resource observations are documented.
 
 **Out of scope:** Persistent memory, SQLite integration, unrestricted shell or filesystem access, arbitrary tools/APIs, autonomous planning loops, GUI, cloud services, and hardware.
 

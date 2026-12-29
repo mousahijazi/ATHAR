@@ -37,12 +37,14 @@ These records distinguish owner-approved project constraints from proposed desig
 - **Reason:** A local relational database suits a single-owner application and avoids operating a separate database service.
 - **Consequence:** Select a Node.js binding only when the memory/storage stage starts. Re-evaluate the built-in `node:sqlite` stability and compare Windows/Node 24 support of maintained native packages before adding a dependency.
 
-## ADR-006: Isolate model access behind a small provider contract
+## ADR-006: Keep the model and provider replaceable
 
-- **Status:** Proposed architectural decision; awaiting approval
-- **Decision:** The conversation core calls a provider interface; the initial Ollama adapter and a deterministic mock implement that contract.
-- **Reason:** Provider-specific HTTP details should not spread across the CLI, session handling, or tests. A mock permits reliable tests without a live model.
-- **Consequence:** Keep the contract minimal and based on actual conversation needs. Do not introduce a plugin framework or generic multi-provider routing system in advance.
+- **Status:** Owner-approved requirement
+- **Owner-approved constraint:** ATHAR's application logic must not be tightly coupled to one specific language model or model provider. The model and provider must be replaceable. This is preserved for every implementation stage.
+- **Preserved runtime approach:** Ollama remains the initial local model runtime, and `qwen3:4b` remains the initial candidate subject to evaluation.
+- **Proposed implementation decision:** The exact provider contract, interface design, adapter structure, dependency boundaries, and implementation details remain subject to technical review. The provider contract will not be treated as owner-approved by this ADR.
+- **Reason:** Provider-specific HTTP details should not spread across the CLI or application core, and a replacement model/provider should not require rewriting the whole application.
+- **Consequence:** A provider abstraction may be implemented in Stage 2 if it remains minimal and testable. A mock provider may support deterministic tests. Do not introduce a plugin framework or generic multi-provider routing system unless a later approved use case requires it.
 
 ## ADR-007: Add limited tools and permissions in Stage 2
 

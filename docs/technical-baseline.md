@@ -44,6 +44,8 @@ AI provider contract ---- Ollama provider ---- local Ollama service ---- qwen3:4
  +---- configuration and bounded in-process session context
 ```
 
+The owner-approved requirement is that the application core must not be tightly coupled to one model or provider. The exact provider contract, adapter structure, and implementation details remain proposed for technical review. Preserve the Ollama-first approach.
+
 The provider contract isolates request/response formatting and provider errors from the conversation flow. A mock implementation should support deterministic tests without Ollama. Configuration and prompt/behavior rules remain explicit and small.
 
 Stage 2 will include local model integration, bounded session context, a CLI, a provider abstraction, error handling, tests, a limited tool foundation, and permission checks. Persistent memory, SQLite access, unrestricted tools, task orchestration, GUI, and hardware are outside Stage 2 scope.

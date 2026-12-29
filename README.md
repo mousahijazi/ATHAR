@@ -12,6 +12,7 @@ ATHAR will be developed incrementally. The language model is one replaceable com
 - No required paid AI API, cloud model, or remote database.
 - Start with a CLI and keep application logic independent of the interface.
 - Stage 2 introduces limited tools and application permission checks; it does not grant unrestricted shell or filesystem access.
+- Writes, deletes, command or script execution, external transmission, and physical actuation require explicit owner approval before execution. Reading is permitted only through explicitly allowlisted tools and boundaries.
 - Persistent memory is deferred to Stage 3, with SQLite integration and owner controls.
 
 ## Planning documents

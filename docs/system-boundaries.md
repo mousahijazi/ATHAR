@@ -18,7 +18,7 @@ The application is responsible for:
 - Separating model output from verified application facts and user-approved actions.
 - Registering only a limited set of explicitly defined tools.
 - Checking application-level permission policy before tool execution.
-- Requiring owner approval for consequential operations as defined by the tool policy.
+- Requiring explicit, attributable owner approval before every consequential operation.
 - Validating tool inputs and constraining their effects.
 - Testing allowed and disallowed operations.
 
@@ -28,8 +28,8 @@ Stage 1 excludes every application implementation item. They belong to later sta
 
 ## Explicitly outside the limited Stage 2 foundation
 
-- Reading, writing, searching, or deleting workspace files.
-- Running shell commands or executing generated code.
+- Unrestricted reading, writing, searching, or deleting workspace files.
+- Executing shell commands or generated scripts.
 - Arbitrary shell access or unrestricted filesystem access.
 - Unrestricted tool registries or model-granted permissions.
 - Calling arbitrary APIs, websites, or cloud model services.
