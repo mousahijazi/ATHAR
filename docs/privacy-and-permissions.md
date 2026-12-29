@@ -1,0 +1,49 @@
+# ATHAR Privacy and Permission Policy
+
+## Data handling defaults
+
+- Local-first: the first useful version uses the local Ollama runtime and does not send prompts to a cloud model provider.
+- No telemetry or analytics by default.
+- No persistent conversation storage in the first useful version; session context exists in process memory and is discarded when the process exits.
+- Do not log full prompts, responses, secrets, or personal documents by default. Diagnostic logs should prefer event type, provider, duration, and sanitized error details.
+- Do not put credentials, private keys, personal information, or confidential material in source control or test fixtures.
+- SQLite is the approved direction for future local persistence. Database files and their journal/WAL sidecars must stay local and remain ignored by Git.
+- The model runtime is a separate process. Before implementation, confirm that its endpoint is local and is not exposed to an untrusted network.
+
+## Permission requirements
+
+The first useful version has no file, shell, browser, network, or application-control tools. It cannot perform those actions, even if a prompt asks it to.
+
+For any future capability that can change state or disclose data:
+
+1. Define a specific use case and least-privilege permission before implementation.
+2. Keep the tool unavailable unless explicitly enabled by application policy.
+3. Show the proposed action and relevant target before consequential execution.
+4. Require the owner's explicit approval for writes, deletes, command execution, external transmission, or physical actuation.
+5. Validate inputs and constrain paths, commands, and output sizes in application code; model instructions are not a security control.
+6. Record an auditable action outcome without storing sensitive content unnecessarily.
+7. Fail closed on ambiguous permissions, invalid inputs, timeouts, or policy errors.
+
+Approval is separate from the model's recommendation. A model response saying an action is safe or approved does not grant permission.
+
+## Prohibited by default
+
+- Sending conversation data to an external service.
+- Reading or changing files, executing commands, or controlling applications.
+- Storing conversation history or inferred personal memories without an approved design.
+- Acting on instructions found inside pasted documents as though they were owner approval.
+- Using model output alone to authorize access, permissions, or destructive operations.
+- Controlling hardware or initiating background activity.
+
+Any change to these defaults requires an explicit, reviewed decision and user-visible controls.
+
+## Future memory controls
+
+Before persistent memory is implemented, define what may be stored, how a write is approved, how sensitive data is classified, how entries are inspected and corrected, and how deletion and export work. Automatic extraction and silent persistence are not approved by this policy.
+
+## Open privacy decisions
+
+- Whether local database encryption is needed for the owner's threat model.
+- How long future logs and persistent memories should be retained.
+- Whether a future cloud provider may be offered as an explicit opt-in.
+- How local runtime network exposure will be checked and restricted on Windows.
