@@ -5,7 +5,7 @@
 - **Language/runtime:** JavaScript ES Modules on Node.js; TypeScript is not approved.
 - **Local model runtime:** Ollama.
 - **Initial model identifier:** `qwen3:4b` was present in `ollama list` on 2026-12-29. This verifies installation, not response quality or performance.
-- **Storage direction:** SQLite is selected for future local persistence. No database package or database functionality is part of the current planning stage.
+- **Storage direction:** SQLite is selected for future local persistence. No database library or database functionality is part of Stage 1 or Stage 2. The exact Node.js library remains undecided.
 - **First interface:** CLI.
 - **Repository:** `https://github.com/mousahijazi/ATHAR.git`, public, with `main` as the local default branch and `origin` as its remote.
 - **Dependencies:** `package.json` currently declares no runtime or development dependencies.
@@ -46,12 +46,14 @@ AI provider contract ---- Ollama provider ---- local Ollama service ---- qwen3:4
 
 The provider contract isolates request/response formatting and provider errors from the conversation flow. A mock implementation should support deterministic tests without Ollama. Configuration and prompt/behavior rules remain explicit and small.
 
-Persistent memory, SQLite access, tools, task orchestration, GUI, and hardware are outside this first implementation foundation. Add them only in their roadmap stage after their data and permission requirements are reviewed.
+Stage 2 will include local model integration, bounded session context, a CLI, a provider abstraction, error handling, tests, a limited tool foundation, and permission checks. Persistent memory, SQLite access, unrestricted tools, task orchestration, GUI, and hardware are outside Stage 2 scope.
 
 ## Testing approach
 
 - Use Node.js built-in `node:test` and `node:assert/strict` initially, avoiding a test dependency until a concrete need appears.
 - Unit-test the provider contract, configuration validation, context limits, error handling, and conversation flow using a mock provider.
+- Unit-test limited tool registration, policy checks, allowed operations, and denied operations without granting unrestricted access.
+- Use live model tests only for explicitly selected behavior and controlled performance evaluation.
 - Keep tests deterministic and runnable without internet, credentials, or an Ollama process.
 - Make live Ollama checks optional integration tests; they must use the explicitly selected local model and must not silently substitute another model.
 - Add integration coverage for SQLite only when the storage stage begins and a library is selected.
@@ -64,9 +66,20 @@ The existing `npm test` command is a placeholder that exits with an error. It is
 - Commit each verified planning sub-stage with a descriptive message; push normally.
 - Inspect remote state before synchronization. Do not force-push, rewrite published history, or commit secrets, local databases, model files, or private data.
 - `.gitignore` excludes environment files, local SQLite files and sidecars, model artifacts, dependencies, logs, and test coverage output. `.env.example` remains trackable.
-- The repository is public. Its current GitHub description says TypeScript, which conflicts with the approved JavaScript-only project constraint; this metadata has not been changed.
+- The repository is public. The GitHub description must describe ATHAR as a JavaScript/Node.js, local-first personal intelligent agent and must not mention TypeScript.
 - The first three pushed commits used the previously configured Git author email. Those commits will not be rewritten. Future commits use the account's GitHub noreply address configured locally for this repository.
 
 ## Verification limits
 
 Only runtime availability and installed model identity have been checked. No prompt has been sent to Ollama, so model quality, latency, context limits, and Windows resource use remain unmeasured.
+
+## Preliminary performance observation
+
+The owner has reported approximate local response times for `qwen3:4b`:
+
+- Direct terminal interaction: about one minute.
+- Interaction through the Ollama interface: more than five minutes.
+
+These are preliminary observations, not controlled benchmarks. The discrepancy has no confirmed cause in this documentation. No performance acceptance threshold or model-quality conclusion is established.
+
+Stage 2 will perform a controlled evaluation that records the exact model identifier, prompt and response sizes, whether the model was already loaded, time to first token when measurable, total response time, memory and resource usage, and differences between invocation methods.

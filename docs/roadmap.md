@@ -16,19 +16,19 @@ Security, privacy, validation, and testing are cross-cutting responsibilities in
 
 **Out of scope:** Runtime code, dependencies, database integration, model calls, tools, GUI, and Stage 2 work.
 
-## Stage 2 — Local conversation foundation
+## Stage 2 — Local model foundation and limited agent capabilities
 
-**Purpose:** Build the smallest working, replaceable local assistant.
+**Purpose:** Build the initial working agent foundation around the replaceable local model.
 
-**Sub-stages:** minimal Node/ESM layout and configuration; provider contract and deterministic mock; Ollama adapter; bounded in-process session context and CLI; validation, errors, logging, and automated tests.
+**Sub-stages:** minimal Node.js ES Module layout and configuration; provider contract and deterministic mock; Ollama adapter for `qwen3:4b`; bounded in-process session context and CLI; validation, errors, logging, automated tests, limited tool registration, and application permission checks.
 
 **Dependencies:** Owner approval of Stage 1; Node.js and Ollama availability; confirm the selected model identifier and local endpoint.
 
-**Deliverables:** CLI conversation loop, provider boundary, mock provider, Ollama integration, configuration, and tests.
+**Deliverables:** CLI, application core independent of interface code, provider boundary, mock provider, Ollama integration, bounded session context, configuration, test suite, a limited allowlisted tool foundation, permission enforcement, and controlled performance evaluation.
 
-**Exit criteria:** Mock conversation tests pass without network access; a live local smoke test uses exactly `qwen3:4b`; provider failures are reported without success-shaped responses; context has a tested limit; no messages persist after process exit; measured latency and memory use are documented.
+**Exit criteria:** Mock conversation and tool tests pass without network access; a live local smoke test uses exactly `qwen3:4b`; provider failures are reported without success-shaped responses; context has a tested limit; no messages or memory persist after process exit; allowed and disallowed operations are proven; model output cannot grant itself permission; consequential operations enforce approval where in scope; controlled latency and resource observations are documented.
 
-**Out of scope:** Persistent memory, tools, file access, command execution, autonomous planning, GUI, and cloud services.
+**Out of scope:** Persistent memory, SQLite integration, unrestricted shell or filesystem access, arbitrary tools/APIs, autonomous planning loops, GUI, cloud services, and hardware.
 
 ## Stage 3 — Explicit local memory
 
@@ -36,7 +36,7 @@ Security, privacy, validation, and testing are cross-cutting responsibilities in
 
 **Sub-stages:** define data categories and retention; select and test SQLite integration; define schema and migrations; implement approved create/read/update/delete and retrieval; add export, backup, deletion, and privacy tests.
 
-**Dependencies:** Stage 2; owner approval of memory policy and database library.
+**Dependencies:** Stage 2; owner approval of memory policy; selection of a maintained Node.js SQLite library with Node.js 24 and Windows support.
 
 **Deliverables:** Local SQLite store, migration strategy, memory operations, and management interface.
 
@@ -58,9 +58,9 @@ Security, privacy, validation, and testing are cross-cutting responsibilities in
 
 **Out of scope:** Open-ended autonomous loops, background agents, and unrestricted planning.
 
-## Stage 5 — Permissioned digital tools
+## Stage 5 — Expanded permissioned digital tools
 
-**Purpose:** Add only the tool actions needed by approved use cases.
+**Purpose:** Expand beyond the limited Stage 2 tool foundation by adding only the tool actions needed by approved use cases.
 
 **Sub-stages:** tool contract and registry; capability-specific permissions; read-only tools first; constrained file or application operations; approval for state changes; audit and adversarial-input tests.
 

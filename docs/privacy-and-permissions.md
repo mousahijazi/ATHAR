@@ -2,9 +2,9 @@
 
 ## Data handling defaults
 
-- Local-first: the first useful version uses the local Ollama runtime and does not send prompts to a cloud model provider.
+- Local-first: Stage 2 uses the local Ollama runtime and does not send prompts to a cloud model provider.
 - No telemetry or analytics by default.
-- No persistent conversation storage in the first useful version; session context exists in process memory and is discarded when the process exits.
+- No persistent conversation storage or memory in Stage 2; session context exists in process memory and is discarded when the process exits.
 - Do not log full prompts, responses, secrets, or personal documents by default. Diagnostic logs should prefer event type, provider, duration, and sanitized error details.
 - Do not put credentials, private keys, personal information, or confidential material in source control or test fixtures.
 - SQLite is the approved direction for future local persistence. Database files and their journal/WAL sidecars must stay local and remain ignored by Git.
@@ -12,7 +12,7 @@
 
 ## Permission requirements
 
-The first useful version has no file, shell, browser, network, or application-control tools. It cannot perform those actions, even if a prompt asks it to.
+Stage 2 may introduce only a limited, explicitly defined tool set. It must not provide unrestricted shell or filesystem access. Model output may generate a suggestion or tool request, but the model does not grant itself permission.
 
 For any future capability that can change state or disclose data:
 
@@ -25,6 +25,13 @@ For any future capability that can change state or disclose data:
 7. Fail closed on ambiguous permissions, invalid inputs, timeouts, or policy errors.
 
 Approval is separate from the model's recommendation. A model response saying an action is safe or approved does not grant permission.
+
+The permission model must distinguish:
+
+1. Model-generated suggestions.
+2. Application-level permission checks.
+3. Tool execution.
+4. Owner approval for consequential operations.
 
 ## Prohibited by default
 

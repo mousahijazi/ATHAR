@@ -1,16 +1,18 @@
 # ATHAR
 
-ATHAR is a local-first personal intelligent assistant built around an existing language model. Its purpose is to help its owner with software development, project planning, and organizing information while keeping the application understandable, modular, and under the owner's control.
+ATHAR is a personal intelligent agent built around an existing local language model. It is not intended to remain a simple chatbot. The long-term goal is a modular, owner-controlled agent that can support software development and personal workflows with persistent memory, bounded tools, task planning, and controlled execution.
 
-The model is one replaceable component of ATHAR, not the whole system. The first useful version is a local CLI assistant with no tools or persistent memory.
+ATHAR will be developed incrementally. The language model is one replaceable component, not the whole system. Later stages may add interfaces, local knowledge, productivity workflows, and hardware/sensor support, but no capability will be treated as unrestricted authority.
 
 ## Project constraints
 
 - JavaScript ES Modules on Node.js; no TypeScript.
-- Ollama with `qwen3:4b` as the initial local model candidate.
+- Ollama with `qwen3:4b` as the initial model candidate; do not silently substitute another model.
 - SQLite is the chosen direction for future local persistence; the Node.js integration is not yet selected.
 - No required paid AI API, cloud model, or remote database.
-- No filesystem, shell, or application actions in the first useful version.
+- Start with a CLI and keep application logic independent of the interface.
+- Stage 2 introduces limited tools and application permission checks; it does not grant unrestricted shell or filesystem access.
+- Persistent memory is deferred to Stage 3, with SQLite integration and owner controls.
 
 ## Planning documents
 
